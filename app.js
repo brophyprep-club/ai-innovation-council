@@ -1,4 +1,4 @@
-/* Student AI Committee site. Plain JS, no libraries, nothing leaves the page. */
+/* Student AI Council site. Plain JS, no libraries, nothing leaves the page. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -82,7 +82,7 @@ onView($('.stats'), (el, vis, io) => {
     const o = document.createElement('canvas'); o.width = W; o.height = H;
     const c = o.getContext('2d');
     const size = mobile() ? Math.min(W * .62, H * .34) : Math.min(W * .44, H * .7);
-    c.font = `900 ${size}px "Inter Tight","Arial Black",Impact,sans-serif`;
+    c.font = `800 ${size}px "Geist","Arial Black",Impact,sans-serif`;
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff';
     c.fillText('AI', mobile() ? W * .5 : W * .7, mobile() ? H * .25 : H * .4);
     const d = c.getImageData(0, 0, W, H).data, step = Math.max(3, Math.round(4 * D)), pts = [];
@@ -399,7 +399,7 @@ onView($('.stats'), (el, vis, io) => {
 
 /* ---------- lab 2: tiny language model ---------- */
 (() => {
-  const corpus = 'the student ai committee is a group of brophy students who wanted a say in how ai is used at school. one email went out and eighty students signed up. the committee recommended that the school flip its guidelines so that some level of ai is always acceptable unless a teacher says otherwise. the students identified four levels of ai use, from level zero where ai is off, to level three where ai can generate content with a citation. when a teacher is worried about ai use, the first step is to start a conversation with the student. the committee runs workshops for students and for teachers and keeps asking how ai should be used at brophy. ';
+  const corpus = 'the student ai council is a group of brophy students who wanted a say in how ai is used at school. one email went out and eighty students signed up. the council recommended that the school flip its guidelines so that some level of ai is always acceptable unless a teacher says otherwise. the students identified four levels of ai use, from level zero where ai is off, to level three where ai can generate content with a citation. when a teacher is worried about ai use, the first step is to start a conversation with the student. the council runs workshops for students and for teachers and keeps asking how ai should be used at brophy. ';
   const ORD = 4, tabs = [];
   for (let k = 0; k <= ORD; k++) {
     const m = new Map();
@@ -431,5 +431,5 @@ onView($('.stats'), (el, vis, io) => {
   onView(out, (el, vis, io) => { if (vis) { io.unobserve(el); go(); } }, { threshold: .3 });
 })();
 
-console.log('%cStudent AI Committee', 'font:italic 28px Georgia;color:#ff4127', '\nYou opened the console. You should probably join: #join');
+console.log('%cStudent AI Council', 'font:italic 28px Georgia;color:#ff4127', '\nYou opened the console. You should probably join: #join');
 })();

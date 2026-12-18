@@ -1,4 +1,4 @@
-# AI Innovation Council website
+# Student AI Council website
 
 This repo is the website at https://brophyprep.club/ai-innovation-council/ . Anything pushed to the `main` branch goes live in a minute or two.
 
@@ -13,4 +13,4 @@ This repo is the website at https://brophyprep.club/ai-innovation-council/ . Any
 
 ## About the club
 
-The AI Innovation Council brings together students who are curious about AI and want a voice in how it is used at Brophy and beyond. Members explore new tools, share ideas and concerns, and help the school find creative, responsible ways to use AI that support learning and student life
+The Student AI Council (formerly the Student AI Committee, and listed as the AI Innovation Council on the club list) brings together students who are curious about AI and want a voice in how it is used at Brophy and beyond. Members explore new tools, share ideas and concerns, and help the school find creative, responsible ways to use AI that support learning and student life
