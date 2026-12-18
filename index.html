@@ -3,22 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Innovation Council · Brophy College Preparatory</title>
-<style>
-  body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1c1a17;background:#f7f4ee}
-  main{max-width:680px;margin:0 auto;padding:12vh 24px 80px}
-  h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:0 0 16px}
-  p{color:#55514a}
-  footer{text-align:center;padding:28px;font-size:14px}
-  footer a{color:#8a1c22}
-</style>
+<title>Student AI Committee · Brophy College Preparatory</title>
+<meta name="description" content="The Brophy students who flipped the school's AI rule from 'ask first' to 'allowed unless told otherwise', wrote the four AI levels, and keep asking how AI should be used at school.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0b0a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' text-anchor='middle' fill='%23ff4127'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="mark" href="#hero"><b>SAIC</b><span>Brophy · Phoenix</span></a>
+  <nav aria-label="Sections">
+    <a href="#flip">The flip</a><a href="#levels">Levels</a><a href="#frontier">Frontier</a><a href="#lab">Lab</a><a class="go" href="#join">Join</a>
+  </nav>
+  <div class="ctx" aria-hidden="true"><i id="ctxbar"></i></div>
+</header>
+<div class="ctxread mono" aria-hidden="true">context <b id="ctxpct">0%</b> · <b id="ctxtok">0</b> tokens read</div>
+
 <main>
-  <h1>AI Innovation Council</h1>
-  <p>The AI Innovation Council brings together students who are curious about AI and want a voice in how it is used at Brophy and beyond. Members explore new tools, share ideas and concerns, and help the school find creative, responsible ways to use AI that support learning and student life</p>
-  <p><em>This page is brand new. Its club leaders are building it.</em></p>
+<!-- ============ HERO ============ -->
+<section id="hero" data-field="AI">
+  <p class="mono kicker"><span class="dot"></span>Brophy College Preparatory · AI Innovation Council</p>
+  <h1>Student <em>AI</em><br>Committee</h1>
+  <p class="lede">The school rule used to be <s>ask permission first</s>. We proposed the opposite, and it became the policy.</p>
+  <p class="mono typed" aria-hidden="true"><span id="typed"></span><i class="caret"></i></p>
+  <ul class="stats">
+    <li><b data-count="1">0</b><span>email sent asking for help</span></li>
+    <li><b data-count="80">0</b><span>students signed up</span></li>
+    <li><b data-count="4">0</b><span>AI levels we defined</span></li>
+    <li><b data-count="60">0</b><span>members today</span></li>
+  </ul>
+  <a class="scrollcue mono" href="#flip">scroll <span>↓</span></a>
+</section>
+
+<!-- ============ THE FLIP ============ -->
+<section id="flip" class="sec" data-state="old">
+  <header class="sh rv">
+    <p class="mono num">01 / what we did</p>
+    <h2 data-scramble>We flipped the default.</h2>
+    <p class="sub">Same three students, same three nights of homework. Flip the switch to see what the rule said about them before and after.</p>
+  </header>
+
+  <div class="flipwrap rv">
+    <div class="switchrow">
+      <span class="mono yr old">2023–24</span>
+      <button id="sw" class="switch" role="switch" aria-checked="false" aria-label="Switch between the old rule and the new rule"><i></i></button>
+      <span class="mono yr new">Fall 2024 →</span>
+    </div>
+    <p class="rule">
+      <span class="r old">AI only with a teacher's permission.</span>
+      <span class="r new">Some level of AI is always acceptable, unless a teacher says otherwise.</span>
+    </p>
+    <ul class="cases">
+      <li>
+        <p class="what">Used AI to find primary sources for a research topic</p>
+        <p class="verdict"><span class="v old">Academic dishonesty</span><span class="v new">Level 1 · allowed by default</span></p>
+        <p class="mono but">Google Scholar: always fine</p>
+      </li>
+      <li>
+        <p class="what">Stuck at home, asked AI to explain a topic in simpler words</p>
+        <p class="verdict"><span class="v old">Possible ethics violation</span><span class="v new">Level 1 · allowed by default</span></p>
+        <p class="mono but">Khan Academy or a parent: always fine</p>
+      </li>
+      <li>
+        <p class="what">Had AI point out grammar mistakes in an essay</p>
+        <p class="verdict"><span class="v old">Possibly dishonest</span><span class="v new">Level 2 · allowed, with a citation</span></p>
+        <p class="mono but">A paid tutor: always fine</p>
+      </li>
+    </ul>
+    <p class="note">These are the three cases the school's own guidelines use. The old rule punished students who couldn't pay for a tutor more than the ones who could. That was our argument.</p>
+  </div>
+
+  <ol class="pipe rv" aria-label="How the policy was made">
+    <li><b>1 email</b><span>“help write the AI guidelines”</span></li>
+    <li><b>80 students</b><span>signed up</span></li>
+    <li class="hot"><b>Student AI Committee</b><span>wrote the recommendations</span></li>
+    <li><b>Faculty AI committee</b><span>reviewed</span></li>
+    <li><b>Academic Council</b><span>reviewed</span></li>
+    <li><b>Administration</b><span>approved</span></li>
+    <li><b>2024–25 handbook</b><span>it's the rule</span></li>
+  </ol>
+  <p class="cite rv">Brophy's published guidelines say it plainly: they “originated as recommendations from Brophy's Student AI Committee.” <a href="https://www.brophyprep.org/ai-and-brophy" target="_blank" rel="noopener">AI and Brophy ↗</a></p>
+</section>
+
+<!-- ============ LEVELS ============ -->
+<section id="levels" class="sec">
+  <header class="sh rv">
+    <p class="mono num">02 / the system</p>
+    <h2 data-scramble>Four levels. Pick one.</h2>
+    <p class="sub">Every assignment sits at a level. Drag the dial and watch what AI is allowed to touch on the page.</p>
+  </header>
+
+  <div class="lv rv" id="lv" data-level="1">
+    <div class="dial">
+      <div class="big" id="lvnum" aria-live="polite">1</div>
+      <div class="ticks" role="tablist" aria-label="AI level">
+        <button role="tab" data-l="0">0</button><button role="tab" data-l="1" class="on">1</button><button role="tab" data-l="2">2</button><button role="tab" data-l="3">3</button>
+      </div>
+      <input id="lvrange" type="range" min="0" max="3" step="1" value="1" aria-label="AI level">
+      <h3 id="lvname">Assist</h3>
+      <p id="lvdesc"></p>
+      <p class="mono like" id="lvlike"></p>
+      <p class="badge" id="lvbadge"></p>
+    </div>
+    <div class="paper" aria-label="Example essay page">
+      <p class="mono ph">English III · draft 2 <span id="lvstamp">LEVEL 1</span></p>
+      <p class="essay">
+        <span class="g">Ignatius of Loyola was a soldier before he was a saint, and it <span class="e" data-new="shaped">effected</span> how he built things.</span>
+        <span class="g">The first Jesuit schools were organized like a campaign: one plan, written down, and <span class="e" data-new="revised">changed up</span> every time it met a real classroom.</span>
+        <span class="g">That habit of testing a rule against <span class="e" data-new="the people living under it">who it's for</span> is still the most useful thing the order ever taught.</span>
+      </p>
+      <ul class="margin mono">
+        <li>AI found 3 sources on early Jesuit schools</li>
+        <li>AI explained “Ratio Studiorum” in plain words</li>
+      </ul>
+      <p class="lock mono">■ secure test · no AI in any form</p>
+      <p class="mla mono">Cited: “Paragraph drafted with a generative AI model, revised by the author.” MLA format.</p>
+    </div>
+  </div>
+
+  <div class="convo rv">
+    <div>
+      <p class="mono num">also ours</p>
+      <h3>Start a conversation.</h3>
+      <p>Students told us they'd been accused of using AI when they hadn't. Detectors throw false positives. So the guideline we pushed for is simple: if a teacher is worried, they talk to the student first and ask how the work was made.</p>
+    </div>
+    <div class="det" aria-hidden="true">
+      <p class="mono">ai_detector.exe</p>
+      <div class="bar"><i id="detbar"></i></div>
+      <p class="mono" id="dettxt">scanning a paragraph a student wrote by hand…</p>
+    </div>
+  </div>
+
+  <ul class="since rv">
+    <li><b>60</b><span>members this year</span></li>
+    <li><b>Workshops</b><span>for students, and for faculty</span></li>
+    <li><b>Summits</b><span>national education conferences we've presented at</span></li>
+    <li><b>Trustees &amp; Regents</b><span>briefed by students</span></li>
+  </ul>
+  <p class="cite rv">Written up by <a href="https://blog.khanacademy.org/?p=19575" target="_blank" rel="noopener">Khan Academy ↗</a> and <a href="https://roundup.brophyprep.org/19620/news/jesuit-schools-establish-ai-policies/" target="_blank" rel="noopener">The Roundup ↗</a>. The school's <a href="https://sites.google.com/brophyprep.org/brophy-ai-framework/home" target="_blank" rel="noopener">AI Literacy Framework ↗</a> builds on the levels.</p>
+</section>
+
+<!-- ============ FRONTIER ============ -->
+<section id="frontier" class="sec">
+  <header class="sh rv">
+    <p class="mono num">03 / why we care</p>
+    <h2 data-scramble>What people are doing with it.</h2>
+    <p class="sub">Field notes, December 2026. Numbers are as reported, failures included. Every card links to where it came from.</p>
+  </header>
+  <div class="grid" id="cards"></div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section id="lab" class="sec">
+  <header class="sh rv">
+    <p class="mono num">04 / hands on</p>
+    <h2 data-scramble>Two real models. In this tab.</h2>
+    <p class="sub">Nothing here calls a server. Both of these are learning on your device right now.</p>
+  </header>
+
+  <div class="labgrid">
+    <article class="ex rv">
+      <div class="exhead">
+        <h3>A neural network</h3>
+        <p class="mono" id="nnstat">epoch 0 · loss –</p>
+      </div>
+      <canvas id="nn" width="520" height="520" aria-label="Neural network decision boundary. Click to add points."></canvas>
+      <div class="ctl">
+        <button class="chip on" data-cls="1" id="clsA">+ red point</button>
+        <button class="chip" data-cls="0" id="clsB">+ white point</button>
+        <span class="sp"></span>
+        <button class="chip" data-set="moons">Moons</button>
+        <button class="chip" data-set="rings">Rings</button>
+        <button class="chip" data-set="spiral">Spiral</button>
+        <button class="chip" data-set="clear">Clear</button>
+      </div>
+      <p class="cap">2 inputs → 12 → 12 → 1 output. 205 numbers, adjusted about 600 times a second until the colors match your dots. Click the square to add your own. The models in the section above have billions of these numbers.</p>
+    </article>
+
+    <article class="ex rv">
+      <div class="exhead">
+        <h3>A language model the size of a paragraph</h3>
+        <p class="mono" id="lmstat">temperature 0.8</p>
+      </div>
+      <div class="lmout mono" id="lmout" aria-live="off"></div>
+      <div class="ctl">
+        <label class="mono" for="temp">cold</label>
+        <input id="temp" type="range" min="0.15" max="2.2" step="0.05" value="0.8">
+        <label class="mono" for="temp">hot</label>
+        <span class="sp"></span>
+        <button class="chip" id="lmgo">Again</button>
+      </div>
+      <p class="cap">It read one paragraph about this committee, 650 characters, and now guesses the next letter from the last four. Turn the temperature down and it loops. Turn it up and it falls apart. Chatbots have the same dial.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section id="join" class="sec" data-field="JOIN">
+  <header class="sh rv">
+    <p class="mono num">05 / your turn</p>
+    <h2 data-scramble>Get in the room.</h2>
+    <p class="sub">Open to any Brophy student. You don't need to code. You need an opinion about how AI should be used here, or a question you want answered.</p>
+  </header>
+  <div class="formwrap rv">
+    <iframe id="form" title="Join the Student AI Committee" loading="lazy"
+      src="https://docs.google.com/forms/d/e/1FAIpQLSdaedcuFT77NAOqIvdH24ht_7wb3nfY4KKjrK9kQ0v-vI6gFw/viewform?embedded=true">Loading…</iframe>
+  </div>
+  <p class="cite rv">Form not loading? <a href="https://forms.gle/3PrADDMD4XK4BPhb6" target="_blank" rel="noopener">Open it in a new tab ↗</a></p>
+</section>
 </main>
-<footer><a href="https://brophyprep.club/">← Back to brophyprep.club</a></footer>
+
+<footer>
+  <p class="mono colophon">This page was built by a committee member with Claude. That's Level 3, so here is the citation.</p>
+  <p><button id="motion" type="button">motion: on</button></p>
+  <details class="src">
+    <summary class="mono">Sources</summary>
+    <ul id="srclist" class="mono"></ul>
+  </details>
+  <p class="back"><a href="https://brophyprep.club/">← Back to brophyprep.club</a></p>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
