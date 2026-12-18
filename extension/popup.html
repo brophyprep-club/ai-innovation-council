@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cite It</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<h1>Cite It</h1>
+<p class="hint">Brophy AI levels: 1 and 2 are allowed by default, 3 needs your teacher's yes. Cite 2 and 3.</p>
+<div class="levels" role="radiogroup" aria-label="AI level used">
+  <button data-l="1" role="radio">1<span>Assist</span></button>
+  <button data-l="2" role="radio" class="on">2<span>Refine</span></button>
+  <button data-l="3" role="radio">3<span>Generate</span></button>
+</div>
+<label>Tool
+  <select id="tool">
+    <option data-co="Anthropic" data-url="claude.ai">Claude</option>
+    <option data-co="OpenAI" data-url="chatgpt.com">ChatGPT</option>
+    <option data-co="Google" data-url="gemini.google.com">Gemini</option>
+    <option data-co="Khan Academy" data-url="khanmigo.ai">Khanmigo</option>
+  </select>
+</label>
+<label>What you asked it
+  <textarea id="prompt" rows="3" placeholder="Check my essay for grammar mistakes"></textarea>
+</label>
+<output id="out" aria-live="polite"></output>
+<button id="copy">Copy citation</button>
+<script src="popup.js"></script>
+</body>
+</html>

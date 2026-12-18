@@ -1,4 +1,4 @@
-/* "Made by AI" section: sketch/render slider, fluid solver, evolving drones. Plain JS. */
+/* Lab: fluid solver and evolving drones. Plain JS. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -11,72 +11,6 @@ function fit(cv) {
   if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
   return d;
 }
-
-/* ---------- house: sketched live, then rendered (replay of four ChatGPT prompts) ---------- */
-(() => {
-  const box = $('#house'), cmp = $('#cmp'), over = $('#over'), bar = $('#cmpbar'), rng = $('#cmprange');
-  const cv = $('#draw'), g = cv.getContext('2d'), ptxt = $('#ptxt'), pn = $('#pn'), sk = $('img', over), SK = window.SKETCH;
-  const PAPER = '#f0dcb8', MW = 768, MH = 512;
-  const mask = document.createElement('canvas'), tmp = document.createElement('canvas'); mask.width = tmp.width = MW; mask.height = tmp.height = MH;
-  const mg = mask.getContext('2d'), tg = tmp.getContext('2d');
-  const pts = SK ? Uint8Array.from(atob(SK.d), c => c.charCodeAt(0)) : null;
-  const PROMPTS = ['sketch a single-story desert house in Phoenix. pencil on tracing paper.', 'now render that exact sketch as a real photo. late morning.', 'same house, same camera. blue hour.', 'take me inside the living room.'];
-  let run = 0;
-  const setSplit = v => { over.style.clipPath = `inset(0 ${100 - v}% 0 0)`; bar.style.left = v + '%'; rng.value = v; };
-  const view = v => { box.dataset.view = v; $$('.chip[data-view]', box).forEach(x => x.classList.toggle('on', x.dataset.view === v)); };
-  const sleep = (ms, id) => new Promise((res, rej) => setTimeout(() => id === run ? res() : rej(0), ms));
-  const frames = (dur, id, fn) => new Promise((res, rej) => { const t0 = performance.now(); (function tick(t) { if (id !== run) return rej(0); const k = Math.min(1, (t - t0) / dur); fn(k); k < 1 ? requestAnimationFrame(tick) : res(); })(t0); });
-  async function type(i, id) {
-    pn.textContent = `prompt ${i + 1} of 4`; const s = PROMPTS[i];
-    for (let c = 0; c <= s.length; c += 2) { ptxt.textContent = s.slice(0, c); await sleep(22, id); }
-    ptxt.textContent = s; await sleep(380, id);
-  }
-  function finish() { run++; box.classList.remove('playing'); box.classList.add('done'); cv.style.opacity = 0; view('day'); setSplit(50); pn.textContent = 'your turn'; ptxt.textContent = 'drag the line. sketch on the left, render on the right.'; }
-  async function play() {
-    const id = ++run; box.classList.add('playing'); box.classList.remove('done');
-    view('day'); setSplit(0); cv.width = MW; cv.height = MH; cv.style.opacity = 1;
-    mg.clearRect(0, 0, MW, MH); g.fillStyle = PAPER; g.fillRect(0, 0, MW, MH);
-    try {
-      await type(0, id);
-      // 1. the pen: stamp along the traced path, revealing the real sketch underneath
-      const sx = MW / SK.w, sy = MH / SK.h, total = SK.n1 + SK.n2; let done = 0;
-      await frames(6200, id, k => {
-        const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, upto = Math.floor(total * e); let x = 0, y = 0;
-        mg.fillStyle = '#fff';
-        for (; done < upto; done++) { x = pts[done * 2] * sx; y = pts[done * 2 + 1] * sy; mg.beginPath(); mg.arc(x, y, done < SK.n1 ? 5.5 : 9, 0, 7); mg.fill(); }
-        tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, MW, MH); tg.drawImage(mask, 0, 0);
-        tg.globalCompositeOperation = 'source-in'; tg.drawImage(sk, 0, 0, MW, MH);
-        g.fillStyle = PAPER; g.fillRect(0, 0, MW, MH); g.drawImage(tmp, 0, 0);
-        if (k < 1 && done) { const i = Math.max(0, done - 1), px = pts[i * 2] * sx, py = pts[i * 2 + 1] * sy;   // the pencil
-          g.save(); g.translate(px, py); g.rotate(-.9); g.fillStyle = '#2a2622'; g.fillRect(0, -4, 70, 8); g.beginPath(); g.moveTo(0, -4); g.lineTo(-12, 0); g.lineTo(0, 4); g.fill(); g.fillStyle = '#ff4127'; g.fillRect(58, -4, 12, 8); g.restore(); }
-      });
-      await frames(700, id, k => { g.globalAlpha = k; g.drawImage(sk, 0, 0, MW, MH); g.globalAlpha = 1; });
-      await sleep(700, id);
-      await type(1, id);
-      // 2. the render: resolves from coarse noisy blocks to the final image, like a diffusion model
-      const day = $('.v-day', box);
-      await frames(2800, id, k => {
-        const e = k * k, cell = Math.max(1, Math.round(64 * Math.pow(1 - e, 2.2))), w = Math.ceil(MW / cell), h = Math.ceil(MH / cell);
-        tg.globalCompositeOperation = 'source-over'; tg.imageSmoothingEnabled = true; tg.clearRect(0, 0, MW, MH); tg.drawImage(day, 0, 0, w, h);
-        g.imageSmoothingEnabled = false; g.globalAlpha = Math.min(1, .25 + k * 1.3); g.drawImage(tmp, 0, 0, w, h, 0, 0, MW, MH); g.globalAlpha = 1; g.imageSmoothingEnabled = true;
-        const n = Math.round(2600 * (1 - e)); for (let i = 0; i < n; i++) { g.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.22)'; g.fillRect(Math.random() * MW, Math.random() * MH, cell * .6 + 1, cell * .6 + 1); }
-      });
-      await frames(500, id, k => { cv.style.opacity = 1 - k; });
-      await sleep(1500, id);
-      await type(2, id); view('dusk'); await sleep(2600, id);
-      await type(3, id); view('in'); await sleep(2800, id);
-      view('day'); await sleep(700, id); await frames(900, id, k => setSplit(50 * (k * k * (3 - 2 * k))));
-      finish();
-    } catch (e) { /* superseded by a newer run or a skip */ }
-  }
-  rng.addEventListener('input', () => setSplit(+rng.value));
-  $$('.chip[data-view]', box).forEach(b => b.addEventListener('click', () => { if (box.classList.contains('playing')) finish(); view(b.dataset.view); }));
-  $('#replay').addEventListener('click', () => (STILL || !pts) ? finish() : play());
-  cmp.addEventListener('click', () => { if (box.classList.contains('playing')) finish(); });
-  setSplit(50);
-  if (STILL || !pts) { finish(); return; }
-  new IntersectionObserver((es, io) => es.forEach(e => { if (!e.isIntersecting) return; io.disconnect(); sk.decode ? sk.decode().then(play, play) : play(); }), { threshold: .6 }).observe(cmp);
-})();
 
 /* ---------- fluid: semi-Lagrangian solver (Stam, "Stable Fluids") ---------- */
 (() => {

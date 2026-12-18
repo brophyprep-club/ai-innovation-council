@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Cite It: AI Level Citations",
+  "version": "1.0.0",
+  "description": "Pick the AI level you used, paste your prompt, get an MLA-style citation to put on your assignment. Made by the Brophy Student AI Council.",
+  "action": { "default_popup": "popup.html", "default_title": "Cite It" },
+  "permissions": ["storage"]
+}

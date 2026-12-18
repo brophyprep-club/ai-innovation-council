@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="stage.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -19,7 +20,7 @@
 <header class="top">
   <a class="mark" href="#hero"><b>SAIC</b><span>Brophy · Phoenix</span></a>
   <nav aria-label="Sections">
-    <a href="#flip">The flip</a><a href="#levels">Levels</a><a href="#made">Made by AI</a><a href="#frontier">Frontier</a><a href="#lab">Lab</a><a class="go" href="#join">Join</a>
+    <a href="#flip">The flip</a><a href="#levels">Levels</a><a href="#made">Agents</a><a href="#frontier">Frontier</a><a href="#lab">Lab</a><a class="go" href="#join">Join</a>
   </nav>
   <div class="ctx" aria-hidden="true"><i id="ctxbar"></i></div>
 </header>
@@ -149,68 +150,88 @@
   <p class="cite rv">Written up by <a href="https://blog.khanacademy.org/?p=19575" target="_blank" rel="noopener">Khan Academy ↗</a> and <a href="https://roundup.brophyprep.org/19620/news/jesuit-schools-establish-ai-policies/" target="_blank" rel="noopener">The Roundup ↗</a>. The school's <a href="https://sites.google.com/brophyprep.org/brophy-ai-framework/home" target="_blank" rel="noopener">AI Literacy Framework ↗</a> builds on the levels.</p>
 </section>
 
-<!-- ============ MADE BY AI ============ -->
+<!-- ============ AGENTS AT WORK ============ -->
 <section id="made" class="sec">
   <header class="sh rv">
-    <p class="mono num">03 / what it can do</p>
-    <h2 data-scramble>None of this existed this morning.</h2>
-    <p class="sub">Three things an AI model made for this page. We name the model each time, because citing it is the rule we wrote.</p>
+    <p class="mono num">03 / agents at work</p>
+    <h2 data-scramble>It stopped just answering.</h2>
+    <p class="sub">An agent takes a goal, opens real software, checks its own work and hands back files. Here are five jobs one did for this page. Every tab is a replay of the actual run, not a mock-up.</p>
   </header>
 
-  <article class="house rv" id="house" data-view="day">
-    <div class="cmp" id="cmp">
-      <img class="shot v-day" src="img/day.webp" alt="AI-generated rendering of a desert house in morning light" width="1536" height="1024" loading="lazy">
-      <img class="shot v-dusk" src="img/dusk.webp" alt="The same AI-generated house at blue hour" width="1536" height="1024" loading="lazy">
-      <img class="shot v-in" src="img/interior.webp" alt="AI-generated interior of the same house" width="1536" height="1024" loading="lazy">
-      <div class="over" id="over"><img src="img/sketch.webp" alt="AI-generated pencil sketch of the house" width="1536" height="1024" ></div>
-      <div class="bar" id="cmpbar" aria-hidden="true"><i>↔</i></div>
-      <span class="mono lab l">sketch</span><span class="mono lab r">render</span>
-      <input id="cmprange" type="range" min="0" max="100" value="50" aria-label="Slide between the sketch and the rendering">
-      <canvas id="draw" aria-hidden="true"></canvas>
-      <p class="pbar mono"><b id="pn">prompt 1 of 4</b><span id="ptxt"></span></p>
+  <div class="stage rv" id="stage" data-tab="blender">
+    <div class="side">
+      <div class="tabs" role="tablist" aria-label="Agent jobs">
+        <button role="tab" data-tab="blender" class="on"><i>01</i><b>Build a house</b><span>Blender, from a script</span></button>
+        <button role="tab" data-tab="video"><i>02</i><b>Cut the video</b><span>three shots, one edit</span></button>
+        <button role="tab" data-tab="guide"><i>03</i><b>Write a study guide</b><span>from messy notes</span></button>
+        <button role="tab" data-tab="ext"><i>04</i><b>Ship a Chrome extension</b><span>four files, it works</span></button>
+        <button role="tab" data-tab="log"><i>05</i><b>Build this page</b><span>the agent's own log</span></button>
+      </div>
+      <ol class="steps mono" id="steps" aria-live="off"></ol>
     </div>
-    <div class="housecap">
-      <div>
-        <h3>A house that doesn't exist</h3>
-        <p>No architect, no 3D model, no camera. What you're watching is a replay of four prompts to ChatGPT: sketch it, render the sketch as a listing photo, change the time of day, walk inside. Then it's yours to drag.</p>
-        <p class="mono made">Images: ChatGPT image generation · Level 3</p>
+
+    <div class="screen">
+      <div class="chrome mono"><span class="dots"><i></i><i></i><i></i></span><b id="wtitle">Blender 5.3</b><span id="wstat">idle</span><button id="replay" type="button">↻ replay</button></div>
+
+      <div class="panel" id="p-blender">
+        <div class="vp" id="vp" data-pass="final">
+          <img class="pass p-wire" src="img/h-wire.webp" alt="Wireframe of the house model in Blender" width="1536" height="1024">
+          <img class="pass p-clay" src="img/h-clay.webp" alt="Clay render of the house model" width="1536" height="1024">
+          <img class="pass p-final" src="img/h-final.webp" alt="Final Blender render of a desert house with a pool and saguaros" width="1536" height="1024">
+          <img class="pass p-dusk" src="img/h-dusk.webp" alt="The same Blender scene re-lit at dusk" width="1536" height="1024">
+          <img class="pass p-lines" id="linesimg" src="img/h-lines.webp" alt="Line drawing of the house" width="1536" height="1024">
+          <canvas id="draw" aria-hidden="true"></canvas>
+          <pre class="code" id="bcode" aria-hidden="true"></pre>
+        </div>
+        <div class="ctl passes">
+          <button class="chip" data-pass="lines">Lines</button><button class="chip" data-pass="wire">Wireframe</button><button class="chip" data-pass="clay">Clay</button><button class="chip on" data-pass="final">Render</button><button class="chip" data-pass="dusk">Dusk</button><span class="sp"></span><a class="chip" href="source/house.py" target="_blank" rel="noopener">house.py ↗</a>
+        </div>
       </div>
-      <div class="ctl">
-        <button class="chip on" data-view="day">Morning</button>
-        <button class="chip" data-view="dusk">Blue hour</button>
-        <button class="chip" data-view="in">Inside</button>
-        <button class="chip" id="replay">↻ Replay</button>
+
+      <div class="panel" id="p-video" hidden>
+        <video id="cut" src="img/cut.mp4" poster="img/h-final.webp" muted loop playsinline preload="metadata"></video>
+        <div class="tl" id="tl" aria-hidden="true">
+          <div class="ruler mono"><span>0s</span><span>2</span><span>4</span><span>6</span></div>
+          <div class="track"><em class="mono">V1</em><div class="lane" id="laneV"></div></div>
+          <div class="track"><em class="mono">T1</em><div class="lane" id="laneT"></div></div>
+          <div class="track"><em class="mono">FX</em><div class="lane"><span class="clip fx" style="left:0;width:100%">grade · vignette</span></div></div>
+          <i class="playhead" id="ph"></i>
+        </div>
+        <div class="ctl passes"><span class="mono" style="color:var(--dim)">footage: the Blender scene from tab 01</span><span class="sp"></span><a class="chip" href="source/edit.sh" target="_blank" rel="noopener">edit.sh ↗</a></div>
+      </div>
+
+      <div class="panel" id="p-guide" hidden>
+        <div class="notes">
+          <p class="mono lbl">my notes, 11:40 pm</p>
+          <p class="scrawl">torque = r x F?? units N·m<br>I = sum of mr² … hoop MR², disk ½MR², rod (center) 1/12 ML²<br>net torque = I·alpha (like F = ma)<br>rolling no slip: v = r·omega<br>L = I·omega, conserved if no outside torque (skater pulls arms in → faster)<br>KE rot = ½ I omega²<br>parallel axis: I = Icm + Md²<br><b>TEST FRIDAY!!</b></p>
+        </div>
+        <div class="guide" id="guide"></div>
+      </div>
+
+      <div class="panel" id="p-ext" hidden>
+        <div class="ide">
+          <div class="files mono" id="files"><span data-f="manifest.json" class="on">manifest.json</span><span data-f="popup.html">popup.html</span><span data-f="popup.js">popup.js</span></div>
+          <pre class="code" id="ecode"></pre>
+        </div>
+        <div class="pop">
+          <p class="mono lbl">the real popup, running</p>
+          <iframe id="popframe" title="Cite It extension popup" loading="lazy" data-src="extension/popup.html"></iframe>
+          <p class="links"><a href="cite-it-extension.zip" download>Download the zip ↓</a><a href="https://github.com/brophyprep-club/ai-innovation-council/tree/main/extension" target="_blank" rel="noopener">Read the code ↗</a></p>
+        </div>
+      </div>
+
+      <div class="panel" id="p-log" hidden>
+        <pre class="term" id="term"></pre>
       </div>
     </div>
-  </article>
-
-  <div class="labgrid two">
-    <article class="ex rv">
-      <div class="exhead"><h3>A wind tunnel</h3><p class="mono" id="flstat">drag to stir</p></div>
-      <canvas id="fluid" aria-label="Fluid simulation. Drag to stir the smoke."></canvas>
-      <div class="ctl">
-        <button class="chip on" data-fl="post">Obstacle</button>
-        <button class="chip" data-fl="open">Open air</button>
-        <span class="sp"></span>
-        <button class="chip" data-fl="reset">Clear</button>
-      </div>
-      <p class="cap">A real fluid solver: 7,800 cells of air, pressure solved 60 times a second. The prompt was one sentence, “write a smoke simulation I can stir.” Claude wrote the math.</p>
-      <p class="mono made">Code: Claude · Level 3</p>
-    </article>
-
-    <article class="ex rv">
-      <div class="exhead"><h3>Drones that teach themselves</h3><p class="mono" id="evstat">generation 1</p></div>
-      <canvas id="evo" aria-label="Simulation of small drones learning to fly through gates by evolution."></canvas>
-      <div class="ctl">
-        <button class="chip on" data-ev="1">1×</button>
-        <button class="chip" data-ev="6">6×</button>
-        <span class="sp"></span>
-        <button class="chip" data-ev="reset">Start over</button>
-      </div>
-      <p class="cap">36 drones, each steered by a brain of 37 random numbers. The ones that crash are deleted. The ones that get furthest are copied with small mistakes. Nobody tells them how to fly, and a few generations later they can. Each time they clear 30 gates, the gap gets narrower.</p>
-      <p class="mono made">Code: Claude · Level 3</p>
-    </article>
   </div>
+
+  <ul class="agents rv">
+    <li><b>Its own cursor</b><span>An open tool from Vercel Labs lets coding agents use your whole computer in the background, each with its own mouse pointer.</span><a class="mono" href="https://x.com/ctatedev/status/2116323148706771302" target="_blank" rel="noopener">source ↗</a></li>
+    <li><b>“Vibe rendering”</b><span>Blender MCP, an open-source add-on, lets a chat model drive Blender directly: build, light and render by asking.</span><a class="mono" href="https://www.creativebloq.com/3d/vibe-rendering-has-arrived-this-plugin-allows-ai-to-control-blender" target="_blank" rel="noopener">source ↗</a></li>
+    <li><b>80%</b><span>Perplexity says its coding agent wrote 80% of the company's own pull requests in the first week of December.</span><a class="mono" href="https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent" target="_blank" rel="noopener">source ↗</a></li>
+    <li><b>Apple, hiring</b><span>Job listings describe an Apple agent that plans multi-step tasks across apps, the browser, the command line and code.</span><a class="mono" href="https://www.macrumors.com/2026/11/19/apple-ai-agent-development/" target="_blank" rel="noopener">source ↗</a></li>
+  </ul>
 </section>
 
 <!-- ============ FRONTIER ============ -->
@@ -227,8 +248,8 @@
 <section id="lab" class="sec">
   <header class="sh rv">
     <p class="mono num">05 / hands on</p>
-    <h2 data-scramble>Two real models. In this tab.</h2>
-    <p class="sub">Nothing here calls a server. Both of these are learning on your device right now.</p>
+    <h2 data-scramble>Four things running in this tab.</h2>
+    <p class="sub">Nothing here calls a server. Two models learning, one fluid solver and a swarm evolving, all on your device, all written by AI.</p>
   </header>
 
   <div class="labgrid">
@@ -265,6 +286,32 @@
       </div>
       <p class="cap">It read one paragraph about this council, 650 characters, and now guesses the next letter from the last four. Turn the temperature down and it loops. Turn it up and it falls apart. Chatbots have the same dial.</p>
     </article>
+
+    <article class="ex rv">
+      <div class="exhead"><h3>A wind tunnel</h3><p class="mono" id="flstat">drag to stir</p></div>
+      <canvas id="fluid" aria-label="Fluid simulation. Drag to stir the smoke."></canvas>
+      <div class="ctl">
+        <button class="chip on" data-fl="post">Obstacle</button>
+        <button class="chip" data-fl="open">Open air</button>
+        <span class="sp"></span>
+        <button class="chip" data-fl="reset">Clear</button>
+      </div>
+      <p class="cap">A real fluid solver: 7,800 cells of air, pressure solved 60 times a second. The prompt was one sentence, “write a smoke simulation I can stir.” Claude wrote the math.</p>
+      <p class="mono made">Code: Claude · Level 3</p>
+    </article>
+
+    <article class="ex rv">
+      <div class="exhead"><h3>Drones that teach themselves</h3><p class="mono" id="evstat">generation 1</p></div>
+      <canvas id="evo" aria-label="Simulation of small drones learning to fly through gates by evolution."></canvas>
+      <div class="ctl">
+        <button class="chip on" data-ev="1">1×</button>
+        <button class="chip" data-ev="6">6×</button>
+        <span class="sp"></span>
+        <button class="chip" data-ev="reset">Start over</button>
+      </div>
+      <p class="cap">36 drones, each steered by a brain of 37 random numbers. The ones that crash are deleted. The ones that get furthest are copied with small mistakes. Nobody tells them how to fly, and a few generations later they can. Each time they clear 30 gates, the gap gets narrower.</p>
+      <p class="mono made">Code: Claude · Level 3</p>
+    </article>
   </div>
 </section>
 
@@ -296,5 +343,6 @@
 <script src="app.js"></script>
 <script src="sketchpath.js"></script>
 <script src="showcase.js"></script>
+<script src="stage.js"></script>
 </body>
 </html>
