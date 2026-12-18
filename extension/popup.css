@@ -13,3 +13,5 @@ select,textarea{display:block;width:100%;margin-top:4px;background:#161412;color
 textarea{resize:vertical}
 output{display:block;background:var(--bone);color:#1b1916;border-radius:8px;padding:10px;font:14px/1.4 Georgia,serif;min-height:64px;margin-bottom:10px;word-break:break-word}
 #copy{width:100%;background:var(--red);color:var(--ink);border:0;border-radius:99px;padding:10px;font:600 13px system-ui,sans-serif;cursor:pointer}
+/* the club hub adds a floating link to every hosted page; hide it inside the small popup preview */
+body>a[style*="position:fixed"]{display:none!important}
